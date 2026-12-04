@@ -1,0 +1,22 @@
+---
+permalink: /404.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found</title>
+<script>
+  // dawg crew invites are links like /dawg/c/abcd2345: hand the code to the invite page.
+  (function () {
+    var m = location.pathname.match(/^\/dawg\/c\/([a-z2-9]{8})\/?$/i);
+    if (m) location.replace('/dawg/c/#' + m[1].toLowerCase());
+  })();
+</script>
+</head>
+<body style="font-family: system-ui, sans-serif; padding: 48px 24px; text-align: center">
+<h1>Page not found</h1>
+<p><a href="/">Back to the home page</a></p>
+</body>
+</html>

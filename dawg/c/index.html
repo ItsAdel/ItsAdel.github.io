@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dawg · Join a crew</title>
+<meta name="description" content="You've been invited to a crew on dawg.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/dawg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/dawg/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/dawg/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/dawg/dawg.css">
+<meta name="theme-color" content="#FBF7F2">
+<meta name="apple-itunes-app" content="app-id=6823378667">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/dawg/"><img src="/dawg/dawg-icon.png" alt=""><span>dawg</span></a>
+  </div>
+</header>
+<main class="doc">
+<div class="doc-hero">
+<div class="pup" data-mood="happy" data-wave></div>
+<div>
+<h1>You’re invited to a crew</h1>
+<p class="muted" style="margin:0">Train with your dawgs: see who trained this week, cheer PRs, and poke the ones who go quiet.</p>
+</div>
+</div>
+<div class="card">
+<p id="has-app"><strong>Have dawg?</strong></p>
+<p><a id="open" class="btn btn-dark" href="dawg://">Open in dawg</a></p>
+<p class="muted" id="code-line"></p>
+</div>
+<div class="card">
+<p><strong>New to dawg?</strong> Get it free, sign in, then come back and tap “Open in dawg”, or type the code in the Dawgs tab → Join with a Code.</p>
+<p><a class="btn btn-soft" href="https://apps.apple.com/us/app/dawg-gym-tracker-companion/id6823378667" target="_blank" rel="noopener">Get dawg on the App Store</a></p>
+<p class="muted">Your crew only sees whether you trained and how many PRs you hit. Never your lifts, weights or food.</p>
+</div>
+</main>
+<script>
+  // The code arrives as /dawg/c/CODE (via 404.html → #CODE) or /dawg/c/#CODE.
+  (function () {
+    var fromPath = location.pathname.match(/\/dawg\/c\/([a-z2-9]{8})\/?$/i);
+    var raw = (location.hash || '').replace('#', '') || (fromPath ? fromPath[1] : '');
+    var code = /^[a-z2-9]{8}$/i.test(raw) ? raw.toLowerCase() : null;
+    var open = document.getElementById('open');
+    var line = document.getElementById('code-line');
+    if (code) {
+      open.href = 'dawg://c/' + code;
+      line.textContent = 'Crew code: ' + code;
+    } else {
+      open.href = 'dawg://';
+      line.textContent = 'This link is missing its crew code. Ask for the invite again.';
+    }
+  })();
+</script>
+<script src="/dawg/dawg.js" defer></script>
+</body>
+</html>
