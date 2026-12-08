@@ -620,6 +620,18 @@ a { color: var(--primary); }
 
 .plan-founding .plan-pup { position: absolute; top: 18px; right: 18px; width: 64px; height: 64px; }
 
+.plan .soon {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--butter);
+  color: var(--text, #1d1b2e);
+  font-size: 11px;
+  font-weight: 800;
+  vertical-align: 2px;
+}
+
 .plan-note { max-width: 640px; margin: 24px auto 0; text-align: center; font-size: 14px; color: var(--tertiary); }
 
 /* ---------- Final CTA ---------- */
